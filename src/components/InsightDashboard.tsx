@@ -1,6 +1,6 @@
 import { useId, useState, useEffect, useRef } from 'react';
 import type { CSSProperties } from 'react';
-import { useHeader } from './HeaderContext';
+import { useHeader } from './useHeader';
 import DashboardFilters from './DashboardFilters';
 import type {
   AccentTone,
@@ -298,6 +298,7 @@ function LineSection({ section }: { section: ProjectLineSection }) {
         )
       : axisConfig.lineYs;
   const lastPointIndex = section.points.length - 1;
+  const showPersistentLabels = section.points.length <= 12;
   const xAxisGridStyle = {
     gridTemplateColumns: `repeat(${Math.max(section.points.length, 1)}, minmax(0, 1fr))`,
   };
@@ -363,7 +364,7 @@ function LineSection({ section }: { section: ProjectLineSection }) {
           {chartPoints.map((point, index) => {
             const labelY = Math.max(point.y - 22, 18);
             const pointLabel = point.displayValue || formatChartNumber(point.value);
-            const shouldShowLabel = index === lastPointIndex;
+            const shouldShowLabel = showPersistentLabels || index === lastPointIndex;
 
             return (
               <g key={point.label} className="group/point">

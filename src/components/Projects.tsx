@@ -1,12 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
-import type { MediaStore } from "../types";
 import { evProjectDashboard } from "../data/evDashboardData";
 
 interface ProjectsProps {
-  mediaStore: MediaStore;
-  isOwner: boolean;
-  onOpenLightbox: (pid: number) => void;
-  onOpenManage: (pid: number, name: string) => void;
   onOpenInsights: (pid: number) => void;
   limit?: number;
   onViewAll?: () => void;
@@ -311,8 +306,6 @@ const projects: Project[] = [
 ];
 
 export default function Projects({
-  isOwner,
-  onOpenManage,
   onOpenInsights,
   limit,
   onViewAll,
@@ -331,19 +324,11 @@ export default function Projects({
             {limit ? "Featured Projects" : "All Projects"}
           </h2>
         </div>
-        {isOwner ? (
-          <div className="font-mono text-[12px] text-text-muted text-right leading-[1.7] pb-1.5 hidden md:block">
-            Click <span className="text-accent">+ Add Media</span> on any card
-            <br />
-            to upload screenshots or videos
-          </div>
-        ) : (
-          <div className="font-mono text-[12px] text-text-muted text-right leading-[1.7] pb-1.5 hidden md:block">
-            Projects showcase <span className="text-accent">real analysis</span>
-            <br />
-            and interactive dashboards
-          </div>
-        )}
+        <div className="font-mono text-[12px] text-text-muted text-right leading-[1.7] pb-1.5 hidden md:block">
+          Projects showcase <span className="text-accent">real analysis</span>
+          <br />
+          and interactive dashboards
+        </div>
       </div>
 
       <div className="h-8" />
@@ -398,14 +383,6 @@ export default function Projects({
                     </a>
                   ))}
                 </div>
-                {isOwner && (
-                  <button
-                    onClick={() => onOpenManage(project.id, project.name)}
-                    className="inline-flex items-center gap-1.5 font-mono text-[11px] text-accent bg-accent/[0.08] border border-accent/20 rounded-md px-3 py-1.5 cursor-pointer transition-all duration-200 tracking-[0.04em] hover:bg-accent/[0.14] hover:border-accent/40"
-                  >
-                    + Add Media
-                  </button>
-                )}
               </div>
               <button
                 onClick={() => onOpenInsights(project.id)}

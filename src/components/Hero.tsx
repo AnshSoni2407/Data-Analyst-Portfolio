@@ -2,39 +2,34 @@ export default function Hero() {
   return (
     <section id="hero" className="relative z-[1] min-h-screen flex items-center px-12 pt-[120px] pb-20 max-w-[1200px] mx-auto">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center w-full">
-
-        {/* Left: Content */}
         <div className="hero-content">
           <div className="font-mono text-[11px] text-accent tracking-[0.15em] uppercase mb-5 flex items-center gap-3 before:content-[''] before:w-8 before:h-px before:bg-accent">
             Available for opportunities
           </div>
 
           <h1 className="font-serif text-[clamp(48px,5vw,72px)] leading-[1.05] tracking-[-0.02em] mb-6">
-            Turning data into{' '}
-            <em className="not-italic text-accent">insights</em>{' '}
-            that matter
+            Data analyst turning messy data into clear business insight
           </h1>
 
-          <p className="text-text-muted text-[17px] leading-[1.7] mb-10 max-w-[440px]">
-            I'm <strong className="text-text font-semibold">Abhishek Kumar</strong>, a junior data analyst with a passion for uncovering hidden patterns and building clean, compelling dashboards that drive real decisions.
+          <p className="text-text-muted text-[17px] leading-[1.7] mb-10 max-w-[470px]">
+            I'm <strong className="text-text font-semibold">Abhishek Kumar</strong>, a junior data analyst focused on SQL, Power BI, Excel, and dashboard storytelling for practical decision-making.
           </p>
 
-          <div className="flex gap-4 items-center">
+          <div className="flex gap-4 items-center flex-wrap">
             <a className="btn-primary" href="#projects">
               <span>View Projects</span>
-              <span>→</span>
+              <span aria-hidden="true">&rarr;</span>
             </a>
-            <a className="btn-secondary" href="#contact">
+            <a className="btn-secondary" href="/Abhishek.pdf" download="Abhishek.pdf">
               <span>Download Resume</span>
             </a>
           </div>
 
-          {/* Stats */}
           <div className="grid grid-cols-3 gap-px bg-border border border-border rounded-xl overflow-hidden mt-12">
             {[
               { num: '8+', label: 'Projects' },
               { num: '3', label: 'Certifications' },
-              { num: '0.5yr', label: 'Experience' },
+              { num: '6 mo', label: 'Experience' },
             ].map(({ num, label }) => (
               <div key={label} className="bg-surface px-6 py-7 text-center">
                 <div className="font-serif text-[36px] text-accent leading-none mb-1.5">{num}</div>
@@ -44,7 +39,6 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right: Animated Chart */}
         <div className="hidden lg:block relative h-[380px]">
           <div className="chart-card bg-surface border border-border rounded-2xl p-7 h-full relative overflow-hidden">
             <div className="flex justify-between items-start mb-6">
@@ -52,7 +46,7 @@ export default function Hero() {
                 <div className="font-mono text-[11px] text-text-muted tracking-[0.08em] uppercase">Monthly Revenue Analysis</div>
                 <div className="font-serif text-[28px] text-text">$284,590</div>
               </div>
-              <div className="font-mono text-[11px] text-accent bg-accent/10 px-2 py-0.5 rounded-full">↑ 12.4%</div>
+              <div className="font-mono text-[11px] text-accent bg-accent/10 px-2 py-0.5 rounded-full">&uarr; 12.4%</div>
             </div>
 
             <svg className="w-full h-[180px]" viewBox="0 0 320 160" xmlns="http://www.w3.org/2000/svg">
@@ -98,7 +92,6 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Floating tags */}
           <div className="absolute bottom-[60px] left-[-20px] bg-surface2 border border-border rounded-lg px-3.5 py-2.5 font-mono text-[11px] text-accent animate-float z-10">SQL</div>
           <div className="absolute bottom-[120px] right-[-20px] bg-surface2 border border-border rounded-lg px-3.5 py-2.5 font-mono text-[11px] text-accent animate-float-delay1 z-10">Python</div>
           <div className="absolute top-[60px] right-[-10px] bg-surface2 border border-border rounded-lg px-3.5 py-2.5 font-mono text-[11px] text-accent animate-float-delay2 z-10">Tableau</div>

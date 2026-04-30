@@ -1,14 +1,14 @@
 import { useEffect, useRef } from "react";
-import poberBiLogo from "../../src/assets/powerbi.png";
-import pythonLogo from "../../src/assets/python.png";
-import ExcelLogo from "../../src/assets/excel.png";
-import tableauLogo from "../../src/assets/tableau.png";
-import mySQLLogo from "../../src/assets/mysql.png";
+import powerBiLogo from "../assets/powerbi.png";
+import pythonLogo from "../assets/python.png";
+import excelLogo from "../assets/excel.png";
+import tableauLogo from "../assets/tableau.png";
+import mySQLLogo from "../assets/mysql.png";
 
 const tools = [
-  { name: "Power BI", logo: poberBiLogo },
+  { name: "Power BI", logo: powerBiLogo },
   { name: "Python", logo: pythonLogo },
-  { name: "Excel", logo: ExcelLogo },
+  { name: "Excel", logo: excelLogo },
   { name: "Tableau", logo: tableauLogo },
   { name: "MySQL", logo: mySQLLogo },
 ];
@@ -92,7 +92,7 @@ export default function About() {
             <div className="flex flex-wrap gap-2">
               {tools.map((t) => (
                 <span key={t.name} className="chip flex gap-3">
-                  {t.name} {<img className="h-5" src={t.logo}></img>}
+                  {t.name} <img className="h-5" src={t.logo} alt="" />
                 </span>
               ))}
             </div>

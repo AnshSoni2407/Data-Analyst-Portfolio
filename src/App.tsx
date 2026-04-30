@@ -9,12 +9,8 @@ import Experience from './components/Experience';
 import Certifications from './components/Certifications';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import Lightbox from './components/Lightbox';
-import ManageModal from './components/ManageModal';
 import ProjectInsights from './components/ProjectInsights';
-import OwnerAuth from './components/OwnerAuth';
-import { clearOwnerSession, isOwnerSession } from './components/ownerSession';
-import { HeaderProvider } from './components/HeaderContext';
+import { HeaderProvider } from './components/HeaderProvider';
 
 import type { MediaStore } from './types';
 
@@ -58,47 +54,13 @@ function routeHash(view: View, insightsPid: number | null) {
   return '#home';
 }
 
-function readFiles(files: FileList): Promise<Array<{ type: 'image' | 'video'; src: string }>> {
-  return Promise.all(
-    Array.from(files)
-      .filter(f => f.type.startsWith('image/') || f.type.startsWith('video/'))
-      .map(
-        file =>
-          new Promise<{ type: 'image' | 'video'; src: string }>(resolve => {
-            const reader = new FileReader();
-            reader.onload = e => {
-              resolve({
-                type: file.type.startsWith('video/') ? 'video' : 'image',
-                src: e.target!.result as string,
-              });
-            };
-            reader.readAsDataURL(file);
-          })
-      )
-  );
-}
-
 export default function App() {
   const initialRoute = readRoute();
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
-  const [mediaStore, setMediaStore] = useState<MediaStore>(INITIAL_MEDIA);
+  const [mediaStore] = useState<MediaStore>(INITIAL_MEDIA);
   const [activeSection, setActiveSection] = useState('hero');
   const [view, setView] = useState<View>(initialRoute.view);
   const [scrollBeforeInsights, setScrollBeforeInsights] = useState(0);
-
-  // Owner auth
-  const [isOwner, setIsOwner] = useState(() => isOwnerSession());
-  const [authOpen, setAuthOpen] = useState(false);
-
-  // Lightbox state
-  const [lbOpen, setLbOpen] = useState(false);
-  const [lbPid, setLbPid] = useState<number | null>(null);
-  const [lbIdx, setLbIdx] = useState(0);
-
-  // Manage modal state
-  const [manageOpen, setManageOpen] = useState(false);
-  const [managePid, setManagePid] = useState<number | null>(null);
-  const [manageName, setManageName] = useState('');
 
   // Insights state
   const [insightsPid, setInsightsPid] = useState<number | null>(initialRoute.insightsPid);
@@ -188,41 +150,6 @@ export default function App() {
     return () => obs.disconnect();
   }, [view]);
 
-  // Lightbox handlers
-  const openLightbox = useCallback((pid: number, startIdx = 0) => {
-    if ((mediaStore[pid] ?? []).length === 0) {
-      return;
-    }
-    setLbPid(pid);
-    setLbIdx(startIdx);
-    setLbOpen(true);
-  }, [mediaStore]);
-
-  const closeLightbox = useCallback(() => setLbOpen(false), []);
-
-  const navLightbox = useCallback((dir: number) => {
-    if (lbPid === null) return;
-    const len = (mediaStore[lbPid] ?? []).length;
-    setLbIdx(prev => (prev + dir + len) % len);
-  }, [lbPid, mediaStore]);
-
-  // Manage modal handlers
-  const openManage = (pid: number, name: string) => {
-    setManagePid(pid);
-    setManageName(name);
-    setManageOpen(true);
-  };
-  const closeManage = () => setManageOpen(false);
-
-  const handleAuthSuccess = () => {
-    setIsOwner(true);
-    setAuthOpen(false);
-  };
-
-  const handleAuthClose = () => {
-    setAuthOpen(false);
-  };
-
   const handleViewAll = () => {
     navigateRoute('projects', null, { scrollTop: true });
   };
@@ -278,7 +205,7 @@ export default function App() {
     };
 
     const handleTouchStart = (event: TouchEvent) => {
-      if (lbOpen || manageOpen || authOpen || isInteractiveTarget(event.target)) {
+      if (isInteractiveTarget(event.target)) {
         touchStartRef.current = null;
         return;
       }
@@ -311,7 +238,7 @@ export default function App() {
       window.removeEventListener('touchstart', handleTouchStart);
       window.removeEventListener('touchend', handleTouchEnd);
     };
-  }, [authOpen, handleSwipeLeft, handleSwipeRight, lbOpen, manageOpen]);
+  }, [handleSwipeLeft, handleSwipeRight]);
 
   const handleNavigate = (sectionId: string) => {
     if (view !== 'home') {
@@ -334,35 +261,10 @@ export default function App() {
     }
   };
 
-  const handleAddFiles = async (pid: number, files: FileList) => {
-    const newItems = await readFiles(files);
-    setMediaStore(prev => ({
-      ...prev,
-      [pid]: [...(prev[pid] ?? []), ...newItems],
-    }));
-  };
-
-  const handleDeleteFile = (pid: number, idx: number) => {
-    setMediaStore(prev => {
-      const updated = [...(prev[pid] ?? [])];
-      updated.splice(idx, 1);
-      return { ...prev, [pid]: updated };
-    });
-  };
-
-  const handleClickThumb = (pid: number, idx: number) => {
-    setLbPid(pid);
-    setLbIdx(idx);
-    setLbOpen(true);
-  };
-
   return (
     <HeaderProvider>
       <Navbar 
         activeSection={activeSection} 
-        isOwner={isOwner} 
-        onOwnerLogout={() => { setIsOwner(false); clearOwnerSession(); }} 
-        onOwnerLogin={() => setAuthOpen(true)}
         view={view}
         onNavigate={handleNavigate}
       />
@@ -373,10 +275,6 @@ export default function App() {
             <Hero />
             <About />
             <Projects
-              mediaStore={mediaStore}
-              isOwner={isOwner}
-              onOpenLightbox={openLightbox}
-              onOpenManage={openManage}
               onOpenInsights={handleOpenInsights}
               limit={2}
               onViewAll={handleViewAll}
@@ -398,10 +296,6 @@ export default function App() {
               </button>
             </div>
             <Projects
-              mediaStore={mediaStore}
-              isOwner={isOwner}
-              onOpenLightbox={openLightbox}
-              onOpenManage={openManage}
               onOpenInsights={handleOpenInsights}
             />
           </div>
@@ -429,32 +323,6 @@ export default function App() {
 
       {view !== 'insights' && <Footer />}
 
-      <Lightbox
-        isOpen={lbOpen}
-        pid={lbPid}
-        idx={lbIdx}
-        mediaStore={mediaStore}
-        onClose={closeLightbox}
-        onNav={navLightbox}
-      />
-
-      <ManageModal
-        isOpen={manageOpen}
-        pid={managePid}
-        projectName={manageName}
-        mediaStore={mediaStore}
-        onClose={closeManage}
-        onAddFiles={handleAddFiles}
-        onDeleteFile={handleDeleteFile}
-        onClickThumb={handleClickThumb}
-      />
-
-      {authOpen && (
-        <OwnerAuth
-          onSuccess={handleAuthSuccess}
-          onClose={handleAuthClose}
-        />
-      )}
     </HeaderProvider>
   );
 }

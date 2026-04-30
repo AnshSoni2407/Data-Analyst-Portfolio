@@ -1,11 +1,8 @@
 import { useEffect, useState } from "react";
-import { useHeader } from "./HeaderContext";
+import { useHeader } from "./useHeader";
 
 interface NavbarProps {
   activeSection: string;
-  isOwner: boolean;
-  onOwnerLogin: () => void;
-  onOwnerLogout: () => void;
   view: 'home' | 'projects' | 'insights';
   onNavigate: (sectionId: string) => void;
 }
