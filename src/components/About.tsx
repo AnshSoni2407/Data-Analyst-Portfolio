@@ -55,10 +55,10 @@ export default function About() {
               <strong className="text-text font-semibold">
                 Data Analytics certification
               </strong>{" "}
-              and have been building practical analytics projects. I'm
-              passionate about the entire data pipeline — from wrangling messy
-              datasets to building
-              interactive dashboards that tell clear stories.
+              and I am currently pursuing an MSc in Data Science & Analytics
+              from IGNOU. I'm passionate about the entire data pipeline — from
+              wrangling messy datasets to building interactive dashboards that
+              tell clear stories.
             </>,
             <>
               My approach combines{" "}
