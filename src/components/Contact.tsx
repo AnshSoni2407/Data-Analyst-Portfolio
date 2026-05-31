@@ -21,7 +21,7 @@ export default function Contact() {
 
       <div className="flex justify-center gap-4 flex-wrap mb-16">
         <a
-          href="mailto:abhishek.kumar@email.com"
+          href="mailto:abhishek08diwakar@gmail.com"
           className={contactLinkClass}
         >
           <span aria-hidden="true">&#9993;</span> Email Me
