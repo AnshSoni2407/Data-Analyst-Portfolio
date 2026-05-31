@@ -27,7 +27,7 @@ export default function Hero() {
 
           <div className="grid grid-cols-3 gap-px bg-border border border-border rounded-xl overflow-hidden mt-12">
             {[
-              { num: '8+', label: 'Projects' },
+              { num: '3+', label: 'Projects' },
               { num: '3', label: 'Certifications' },
               { num: '6 mo', label: 'Experience' },
             ].map(({ num, label }) => (

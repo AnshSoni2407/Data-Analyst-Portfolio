@@ -276,7 +276,7 @@ export default function App() {
             <About />
             <Projects
               onOpenInsights={handleOpenInsights}
-              limit={2}
+              limit={3}
               onViewAll={handleViewAll}
             />
             <Experience />

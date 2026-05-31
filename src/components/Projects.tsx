@@ -301,7 +301,129 @@ const projects: Project[] = [
       },
     },
   },
-  
+  {
+    id: 2,
+    featured: true,
+    icon: "⚕️",
+    iconClass: "bg-accent3/10",
+    tag: "Machine Learning",
+    name: "Healthcare Risk Stratification",
+    desc: "Built a patient risk prediction workflow using SQL, Python, and Streamlit. The project predicts low or high risk from age, stay length, treatment cost, and abnormal lab counts.",
+    stack: ["Python", "SQL", "Scikit-learn", "Streamlit"],
+    links: [
+      {
+        label: "→ View README",
+        href: "https://github.com/abhishek-200309/Healthcare-Risk-Stratification-Project#readme",
+      },
+      {
+        label: "GitHub",
+        href: "https://github.com/abhishek-200309/Healthcare-Risk-Stratification-Project",
+        ghost: true,
+      },
+    ],
+    insights: {
+      overview:
+        "A healthcare analytics and machine learning project that converts patient, diagnosis, outcome, and lab records into a simple risk screening workflow. The model predicts whether a patient falls into a low-risk or high-risk group.",
+      technologies: [
+        "Python and Pandas for data preparation and feature engineering",
+        "SQL for healthcare data exploration and patient-level analysis",
+        "Scikit-learn pipeline with StandardScaler and Logistic Regression",
+        "Streamlit app for interactive patient risk prediction",
+      ],
+      challenges:
+        "The main challenge was turning basic hospital data into model-ready features. I engineered length of stay from admission and discharge dates, counted abnormal lab results using simplified thresholds, and handled class imbalance with a balanced logistic regression model.",
+      outcomes: `\n• Created a reusable workflow for merging patient, diagnosis, outcome, and lab datasets.\n\n• Engineered practical model features including age, length of stay, treatment cost, and abnormal lab count.\n\n• Trained and saved a balanced logistic regression model for low-risk vs high-risk prediction.\n\n• Built a Streamlit app that accepts patient inputs and returns a risk label with high-risk probability.\n`,
+      dashboard: {
+        badge: "ML",
+        heading: "Risk Model Summary",
+        metrics: [
+          { label: "Risk Classes", value: "2", tone: "accent" },
+          { label: "Model Features", value: "4", tone: "accent2" },
+          { label: "Threshold", value: "0.60", tone: "accent3" },
+        ],
+        gridSections: [
+          {
+            kind: "bars",
+            title: "Prediction Inputs",
+            items: [
+              { label: "Age", detail: "Patient age", barPercent: 85 },
+              {
+                label: "Length of Stay",
+                detail: "Admission to discharge days",
+                barPercent: 75,
+                tone: "accent2",
+              },
+              {
+                label: "Treatment Cost",
+                detail: "Total treatment cost",
+                barPercent: 65,
+                tone: "accent3",
+              },
+              {
+                label: "Abnormal Labs",
+                detail: "Count of abnormal results",
+                barPercent: 90,
+                tone: "accent4",
+              },
+            ],
+            footnote:
+              "Inputs are passed into the saved scikit-learn model through the Streamlit app.",
+          },
+          {
+            kind: "donut",
+            title: "Risk Label Logic",
+            segments: [
+              {
+                label: "Low Risk",
+                value: 60,
+                displayValue: "< 0.60",
+                tone: "accent",
+              },
+              {
+                label: "High Risk",
+                value: 40,
+                displayValue: ">= 0.60",
+                tone: "accent3",
+                isEmphasized: true,
+              },
+            ],
+            totalLabel: "High-risk threshold",
+            totalDisplayValue: "0.60",
+            footnote:
+              "The app labels predictions as high risk when the model probability reaches 0.60 or above.",
+          },
+        ],
+        wideSections: [
+          {
+            kind: "bars",
+            title: "Abnormal Lab Rules",
+            compact: true,
+            items: [
+              {
+                label: "Blood Sugar",
+                detail: "> 120 counted abnormal",
+                barPercent: 80,
+              },
+              {
+                label: "Cholesterol",
+                detail: "> 200 counted abnormal",
+                barPercent: 70,
+                tone: "accent2",
+              },
+              {
+                label: "Hemoglobin",
+                detail: "< 13 counted abnormal",
+                barPercent: 60,
+                tone: "accent3",
+              },
+            ],
+            footnote:
+              "Rules are simplified for a learning/demo project and are not medical advice.",
+          },
+        ],
+      },
+    },
+  },
 
 ];
 
