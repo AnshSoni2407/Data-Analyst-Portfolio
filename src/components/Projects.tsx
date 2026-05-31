@@ -312,8 +312,13 @@ const projects: Project[] = [
     stack: ["Python", "SQL", "Scikit-learn", "Streamlit"],
     links: [
       {
-        label: "→ View README",
+        label: "→ Live App",
+        href: "https://healthcare-risk-stratification-project.streamlit.app/",
+      },
+      {
+        label: "README",
         href: "https://github.com/abhishek-200309/Healthcare-Risk-Stratification-Project#readme",
+        ghost: true,
       },
       {
         label: "GitHub",
