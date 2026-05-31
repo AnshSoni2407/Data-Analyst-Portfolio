@@ -1,4 +1,6 @@
 export default function Contact() {
+  const email = "abhishek08diwakar@gmail.com";
+  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}`;
   const contactLinkClass =
     "inline-flex items-center gap-2.5 px-8 py-4 rounded-lg font-mono text-[13px] tracking-[0.04em] no-underline border border-border text-text-muted transition-all duration-200 hover:bg-accent hover:text-bg hover:border-accent hover:shadow-[0_8px_32px_rgba(56,189,248,0.25)] hover:-translate-y-0.5 focus-visible:bg-accent focus-visible:text-bg focus-visible:border-accent focus-visible:outline-none focus-visible:shadow-[0_8px_32px_rgba(56,189,248,0.25)]";
 
@@ -21,7 +23,9 @@ export default function Contact() {
 
       <div className="flex justify-center gap-4 flex-wrap mb-16">
         <a
-          href="mailto:abhishek08diwakar@gmail.com"
+          href={gmailComposeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
           className={contactLinkClass}
         >
           <span aria-hidden="true">&#9993;</span> Email Me
