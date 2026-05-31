@@ -55,8 +55,9 @@ export default function About() {
               <strong className="text-text font-semibold">
                 Data Analytics certification
               </strong>{" "}
-              and hold a degree in Statistics. I'm passionate about the entire
-              data pipeline — from wrangling messy datasets to building
+              and have been building practical analytics projects. I'm
+              passionate about the entire data pipeline — from wrangling messy
+              datasets to building
               interactive dashboards that tell clear stories.
             </>,
             <>
