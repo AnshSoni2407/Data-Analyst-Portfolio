@@ -26,8 +26,7 @@ const INITIAL_MEDIA: MediaStore = {
       title: 'Core Project Analytics', 
       description: 'Primary visualization showing a balanced 1:1 gender ratio across 200 patients. The analytical scope covers 140 admissions between Jan-May 2025.' 
     }
-  ], 
-  2: [], 3: [] 
+  ]
 };
 
 function readRoute(): { view: View; insightsPid: number | null } {
