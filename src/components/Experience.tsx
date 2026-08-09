@@ -63,12 +63,21 @@ const experience = [
     ],
   },
   {
-    date: `September 2025 - ${formattedDate}`,
+    date: `September 2025 - August 2026`,
     role: "Data Analyst Trainee",
     org: "Brillica Services · Dehradun, Uttarakhand",
     bullets: [
       "Learned and implemented data analysis tools and techniques.",
       "Built projects to apply concepts and solve real-world problems.",
+    ],
+  },
+  {
+    date: `August 2026 -  ${formattedDate}`,
+    role: "Data Analyst Trainer",
+    org: "Brillica Services · Dehradun, Uttarakhand",
+    bullets: [
+      "Trained learners in data analysis tools, techniques, and real-world applications.",
+      "Designed and delivered practical sessions, helping learners apply concepts through hands-on projects.",
     ],
   },
 ];
